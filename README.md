@@ -1,67 +1,25 @@
-# Simple Firebase To-Do List
+# Overview
+The goal of this project was to make a simple website with basic functionality that would store data in a cloud database, then edit or remove that data. The website I created can create basic to-do lists, and you can edit or remove old items on the list. This website also makes use of Firestore to store the lists, as well as implement basic security for the website. Firestore stores new user emails and passwords in a separate database from the lists, and the lists corresponding to the users are retrieved when a user logs in to their account.
 
-A small to-do list website made with HTML, CSS, and JavaScript. It uses Firebase Authentication for email/password accounts and Cloud Firestore to save each user's tasks. It is designed to be hosted as a static site on GitHub Pages.
+The hope for making this project is that I'll better understand in the future how I can use cloud databases, both for security and for storage of data. It's generally unwise to have all the necessary information for a website stored inside the program itself or on a single device, so knowing how to use cloud databases will be very useful for pretty much any website-based project.
 
-## Project files
+[Software Demo Video](https://youtu.be/bNhRIoRxpzM)
 
-- `index.html` — page structure and sign-in/task forms.
-- `styles.css` — basic styling.
-- `app.js` — Firebase setup, account actions, and task operations.
-- `firestore.rules` — server-side rules that keep each user's tasks private.
+# Cloud Database
+The cloud database I'm using is Cloud Firestore. It allows for real-time synchronization, which is important when the user is making frequent changes to the stored data. It also allows for a basic security system tied to the website.
 
-## 1. Create and configure a Firebase project
+The user stores data in the form of to-do items directly in a dedicated list in the database. The items can be altered and removed at any time by the user that created them, and only the user that created them has any kind of viewing or editing access to the items.
 
-1. Open the [Firebase Console](https://console.firebase.google.com/) and create a project.
-2. In the project overview, add a **Web app**.
-3. Firebase will show a configuration object. Copy its values into the `firebaseConfig` object near the top of `app.js`, replacing `YOUR_API_KEY`, `YOUR_PROJECT_ID`, and `YOUR_APP_ID`.
-   - The Firebase web config is intended to be included in client-side website code. Do not put a service account key or other private server credentials in this project.
-4. In **Build → Authentication → Sign-in method**, enable **Email/Password**.
-5. In **Build → Firestore Database**, create a database.
-6. Open the Firestore **Rules** tab, replace the rules with the contents of `firestore.rules`, and click **Publish**. Do not leave the database using unrestricted test rules.
+# Development Environment
+I used Firestore and VS Code to create the website, and GitHub to host it. I used ChatGPT for certain syntax errors and understanding how to implement my website using Firestore.
 
-## 2. Host the website on GitHub Pages
+The languages I used for this project are HTML, CSS, and JavaScript. I used the firebase-app, firebase-auth, and firebase-firestore libraries.
 
-1. Create a GitHub repository for the project.
-2. Upload `index.html`, `styles.css`, and `app.js` to the repository's root folder. Keep `firestore.rules` and this README there too for reference.
-3. In the repository, open **Settings → Pages**.
-4. Under the build/deployment source, choose **Deploy from a branch**, select your main branch, and choose the `/ (root)` folder. Save.
-5. Wait for GitHub Pages to publish the site, then open the URL it provides.
-6. In Firebase Console, open **Authentication → Settings → Authorized domains** and add your GitHub Pages hostname (for example, `your-username.github.io`). If you use a custom domain, add that hostname too. You do not need to include the repository name or a page path.
+# Useful Websites
+- [Firestore docs](https://firebase.google.com/docs/firestore)
+- [MongoDB](https://www.mongodb.com/resources/basics/databases/cloud-databases)
 
-## 3. Test it
-
-1. Open the published website.
-2. Create an account with an email address and a password of at least 6 characters.
-3. Add a few tasks, edit one, mark one complete, and remove one.
-4. Sign out, then create or sign in with a different account. That account should see its own empty list, not the first user's tasks.
-5. Sign back in to the first account. Its tasks should still be there.
-
-## Preview on your computer
-
-Because this project uses JavaScript modules, open it through a local web server rather than double-clicking `index.html`.
-
-From the project folder, run:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser. Firebase normally includes `localhost` as an authorized Authentication domain for development; add it in Firebase Authentication settings if your project requires it.
-
-## How the data is organized
-
-Each task is stored at:
-
-```text
-users/{userId}/tasks/{taskId}
-```
-
-The `userId` is the Firebase Authentication UID of the signed-in user. The Firestore rules check that UID on every read and write, so the browser interface is not the only thing preventing access to another user's tasks.
-
-The website listens for Firestore changes in real time, so updates appear automatically when the list changes.
-
-## Notes
-
-- This is a small starter project, not a complete production account system. Consider adding email verification, password reset, and Firebase App Check before making a larger public service.
-- Firebase web configuration values are public client-side identifiers. The important protection for the task data is the published Firestore Security Rules.
-- Firestore usage may incur charges depending on usage and the current Firebase plan. Review the usage and billing information in your Firebase project.
+# Future Work
+- First, I'd like to add authentication when creating an account so the user can only create accounts for emails that they actually own. I'd do this by adding a verification email feature.
+- I'd like to add more features to the to-do list, such as different types of to-do lists for short-term vs. long-term tasks or tasks that can be partially completed.
+- I'd like to make different options for different types of lists, such as lists for shopping or chores.
