@@ -1,5 +1,4 @@
 // Firebase's modular browser SDK is loaded directly from Google's CDN.
-// This keeps the project simple: no npm install or build step is required.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
@@ -21,8 +20,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// Replace these placeholder values with the config object from:
-// Firebase Console > Project settings > Your apps > SDK setup and configuration.
+// These values are obtained from Firebase directly.
 const firebaseConfig = {
   apiKey: "AIzaSyBz-J-1WP4boPrNNRmSVbQ6T6a8QTOVIEY",
   authDomain: "todo-list-84796.firebaseapp.com",
@@ -30,7 +28,7 @@ const firebaseConfig = {
   appId: "1:317909360606:web:c39578377511a66491c74f"
 };
 
-// Connect this website to your Firebase project and its services.
+// Connect this project to Firebase.
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
@@ -229,7 +227,7 @@ function renderTask(user, taskId, task) {
   editButton.className = "small-button";
   editButton.textContent = "Edit";
   editButton.addEventListener("click", async () => {
-    // A prompt keeps editing simple without adding another form to every row.
+    // A prompt keeps editing without adding another form to every row.
     const revisedText = window.prompt("Edit this task:", task.text);
     if (revisedText === null) {
       return; // The user pressed Cancel.
