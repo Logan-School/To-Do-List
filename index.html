@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>My To-Do List</h1>
+      <p>A simple list that stays synced to your account.</p>
+    </header>
+
+    <!-- Sign-in and account creation use the same email/password fields. -->
+    <section id="auth-section" class="panel">
+      <h2>Sign in</h2>
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          minlength="6"
+          placeholder="At least 6 characters"
+          required
+        >
+
+        <div class="button-row">
+          <button type="submit">Sign in</button>
+          <button id="create-account-button" type="button" class="secondary-button">
+            Create account
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- This section is shown only after Firebase confirms a signed-in user. -->
+    <section id="todo-section" class="panel" hidden>
+      <div class="account-row">
+        <p>Signed in as <strong id="user-email"></strong></p>
+        <button id="sign-out-button" type="button" class="secondary-button">
+          Sign out
+        </button>
+      </div>
+
+      <h2>Your tasks</h2>
+      <form id="add-task-form" class="add-task-form">
+        <label for="new-task">New task</label>
+        <div class="add-task-row">
+          <input
+            id="new-task"
+            type="text"
+            maxlength="250"
+            placeholder="What do you need to do?"
+            required
+          >
+          <button type="submit">Add</button>
+        </div>
+      </form>
+
+      <p id="empty-message" class="muted-message">Your list is empty. Add a task to get started.</p>
+      <ul id="task-list" class="task-list" aria-label="Your to-do items"></ul>
+    </section>
+
+    <!-- Status and error messages are announced to screen readers. -->
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
